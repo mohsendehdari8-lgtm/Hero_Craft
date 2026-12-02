@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="HERO CRAFT - وب‌سایت شخصی و دنیای خلاقیت">
+<meta name="theme-color" content="#080b16">
+<title>HERO CRAFT | وب‌سایت شخصی</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800;900&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+ font-family:'Vazirmatn',sans-serif;
+ background:#080b16;
+ color:white;
+ overflow-x:hidden;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ width:500px;height:500px;
+ background:#5734ff;
+ filter:blur(180px);
+ opacity:.18;
+ top:-200px;right:-150px;
+ z-index:-1;
+}
+
+nav{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:22px 9%;
+ border-bottom:1px solid #ffffff12;
+ position:sticky;
+ top:0;
+ background:#080b16dd;
+ backdrop-filter:blur(15px);
+ z-index:10;
+}
+
+.logo{
+ font-size:24px;
+ font-weight:900;
+ color:#a78bfa;
+ letter-spacing:2px;
+}
+
+nav a{
+ color:#bbb;
+ text-decoration:none;
+ margin:0 12px;
+ font-size:14px;
+}
+
+nav a:hover{color:#a78bfa}
+
+.hero{
+ min-height:85vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:50px 20px;
+}
+
+.hero-content{max-width:800px}
+
+.tag{
+ color:#a78bfa;
+ background:#a78bfa18;
+ padding:9px 20px;
+ border-radius:30px;
+ display:inline-block;
+ font-size:13px;
+ border:1px solid #a78bfa44;
+}
+
+h1{
+ font-size:clamp(48px,10vw,95px);
+ font-weight:900;
+ margin:25px 0;
+ line-height:1.3;
+}
+
+.gradient{
+ background:linear-gradient(90deg,#a78bfa,#38bdf8);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.hero p{
+ color:#a4a8ba;
+ font-size:17px;
+ line-height:2.2;
+}
+
+.buttons{
+ margin-top:35px;
+ display:flex;
+ justify-content:center;
+ gap:15px;
+ flex-wrap:wrap;
+}
+
+.btn{
+ text-decoration:none;
+ padding:13px 28px;
+ border-radius:12px;
+ font-weight:700;
+ transition:.3s;
+}
+
+.primary{
+ background:linear-gradient(90deg,#7045ff,#397cff);
+ color:white;
+}
+
+.secondary{
+ border:1px solid #ffffff35;
+ color:white;
+}
+
+.btn:hover{
+ transform:translateY(-5px);
+ box-shadow:0 10px 35px #7045ff55;
+}
+
+section{
+ padding:85px 9%;
+}
+
+.section-title{
+ text-align:center;
+ font-size:35px;
+ margin-bottom:15px;
+}
+
+.subtitle{
+ text-align:center;
+ color:#888fa6;
+ margin-bottom:45px;
+}
+
+.about{
+ max-width:750px;
+ margin:auto;
+ text-align:center;
+ color:#aeb3c5;
+ line-height:2.5;
+ font-size:16px;
+}
+
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
+}
+
+.card{
+ background:linear-gradient(145deg,#171b30,#101426);
+ border:1px solid #ffffff12;
+ padding:30px;
+ border-radius:20px;
+ transition:.3s;
+}
+
+.card:hover{
+ transform:translateY(-8px);
+ border-color:#906cff;
+}
+
+.card .icon{font-size:35px}
+
+.card h3{margin:15px 0}
+
+.card p{
+ color:#9299b0;
+ line-height:2;
+ font-size:14px;
+}
+
+.contact{
+ text-align:center;
+ background:linear-gradient(135deg,#171333,#101b36);
+ border-radius:25px;
+ padding:50px 20px;
+}
+
+footer{
+ text-align:center;
+ padding:30px;
+ color:#70768d;
+ border-top:1px solid #ffffff12;
+ font-size:13px;
+}
+
+#clock{
+ color:#a78bfa;
+ margin-top:20px;
+ font-size:14px;
+}
+
+@media(max-width:600px){
+ nav{padding:18px 5%}
+ nav a{margin:0 5px;font-size:12px}
+ section{padding:65px 6%}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="logo">HERO CRAFT</div>
+ <div>
+  <a href="#home">خانه</a>
+  <a href="#about">درباره من</a>
+  <a href="#skills">مهارت‌ها</a>
+  <a href="#contact">ارتباط</a>
+ </div>
+</nav>
+
+<header class="hero" id="home">
+ <div class="hero-content">
+  <span class="tag">⚡ WELCOME TO MY WORLD</span>
+  <h1>من یک <span class="gradient">خالق</span> هستم</h1>
+  <p>
+   به دنیای HERO CRAFT خوش آمدی؛
+   جایی برای خلاقیت، تکنولوژی، برنامه‌نویسی
+   و ساختن ایده‌های بزرگ.
+  </p>
+  <div class="buttons">
+   <a class="btn primary" href="#about">بیشتر درباره من</a>
+   <a class="btn secondary" href="#skills">مهارت‌های من</a>
+  </div>
+  <div id="clock"></div>
+ </div>
+</header>
+
+<section id="about">
+ <h2 class="section-title">درباره من</h2>
+ <p class="subtitle">یک معرفی کوتاه</p>
+ <div class="about">
+  سلام! من صاحب پروژه HERO CRAFT هستم.
+  به دنیای کامپیوتر، فناوری، هوش مصنوعی،
+  برنامه‌نویسی و خلق ایده‌های جدید علاقه دارم.
+  این وب‌سایت فضای شخصی من برای نمایش علایق
+  و پروژه‌هایم است.
+ </div>
+</section>
+
+<section id="skills">
+ <h2 class="section-title">دنیای من</h2>
+ <p class="subtitle">چیزهایی که دوست دارم دنبال کنم</p>
+
+ <div class="cards">
+  <div class="card">
+   <div class="icon">💻</div>
+   <h3>برنامه‌نویسی</h3>
+   <p>ساخت وب‌سایت‌ها و پروژه‌های جذاب با HTML و Python.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🤖</div>
+   <h3>هوش مصنوعی</h3>
+   <p>کشف دنیای AI و ساخت ابزارهای هوشمند.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🎮</div>
+   <h3>گیمینگ</h3>
+   <p>دنیای بازی‌ها، تکنولوژی و سرگرمی.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🚀</div>
+   <h3>ایده‌های خلاقانه</h3>
+   <p>تبدیل ایده‌های جالب به پروژه‌های واقعی.</p>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="contact">
+  <h2>به دنیای HERO CRAFT خوش آمدی!</h2>
+  <p style="color:#aaa;margin:20px 0">
+   اینجا شروع یک ماجراجویی جدید است.
+  </p>
+  <a href="#home" class="btn primary">بازگشت به بالا ↑</a>
+ </div>
+</section>
+
+<footer>
+ © 2026 HERO CRAFT | All Rights Reserved
+</footer>
+
+<script>
+function updateClock(){
+ const now=new Date();
+ document.getElementById("clock").textContent=
+ "زمان فعلی: "+now.toLocaleTimeString("fa-IR");
+}
+updateClock();
+setInterval(updateClock,1000);
+</script>
+
+</body>
+</html>
