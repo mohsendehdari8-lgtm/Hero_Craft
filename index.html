@@ -4,412 +4,363 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090912">
+<meta name="theme-color" content="#080811">
 <title>HERO CRAFT V2</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
 
-:root {
-  --accent:#a855f7;
-  --accent2:#6366f1;
-  --bg:#080811;
-  --panel:#11111f;
-  --text:#f7f3ff;
-  --muted:#9895ad;
-  --border:rgba(255,255,255,.09);
+:root{
+ --bg:#080811;
+ --panel:#121221;
+ --accent:#a855f7;
+ --accent2:#6366f1;
+ --text:#f7f3ff;
+ --muted:#9895ad;
+ --border:rgba(255,255,255,.09);
 }
 
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+ font-family:'Vazirmatn',sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ min-height:100vh;
+ overflow-x:hidden;
 }
 
-body {
-  font-family:'Vazirmatn',sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  min-height:100vh;
-  overflow-x:hidden;
-  transition:.3s;
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ background:
+ radial-gradient(circle at 15% 15%,rgba(168,85,247,.13),transparent 30%),
+ radial-gradient(circle at 85% 70%,rgba(99,102,241,.12),transparent 35%);
+ pointer-events:none;
+ z-index:-1;
 }
 
-body::before {
-  content:"";
-  position:fixed;
-  inset:0;
-  background:
-  radial-gradient(circle at 15% 15%,rgba(168,85,247,.13),transparent 30%),
-  radial-gradient(circle at 85% 70%,rgba(99,102,241,.12),transparent 35%);
-  pointer-events:none;
-  z-index:-1;
+#particles{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:20;
 }
 
-#particles {
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:5;
+header{
+ position:sticky;
+ top:0;
+ z-index:10;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:17px 7%;
+ background:rgba(8,8,17,.88);
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid var(--border);
 }
 
-a {
-  color:inherit;
-  text-decoration:none;
+.logo{
+ font-size:23px;
+ font-weight:900;
+ color:var(--accent);
+ letter-spacing:2px;
+ text-shadow:0 0 20px var(--accent);
 }
 
-button,input {
-  font-family:inherit;
+nav{display:flex;gap:23px}
+
+nav a{
+ color:var(--muted);
+ font-size:13px;
+ text-decoration:none;
+ transition:.3s;
 }
 
-header {
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:rgba(8,8,17,.83);
-  backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--border);
-  padding:16px 7%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+nav a:hover{color:var(--accent)}
+
+.menu{
+ display:none;
+ background:none;
+ color:white;
+ border:0;
+ font-size:25px;
+ cursor:pointer;
 }
 
-.logo {
-  font-size:23px;
-  font-weight:900;
-  letter-spacing:1px;
-  color:var(--accent);
-  text-shadow:0 0 20px var(--accent);
+.container{width:min(1100px,90%);margin:auto}
+
+.hero{
+ min-height:580px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ padding:65px 10px;
 }
 
-nav {
-  display:flex;
-  gap:25px;
-  align-items:center;
+.eyebrow{
+ padding:8px 18px;
+ border:1px solid #633b85;
+ background:#a855f71a;
+ color:var(--accent);
+ border-radius:30px;
+ font-size:12px;
+ margin-bottom:25px;
+ letter-spacing:2px;
 }
 
-nav a {
-  font-size:13px;
-  color:var(--muted);
-  transition:.3s;
+.hero h1{
+ font-size:clamp(43px,9vw,85px);
+ font-weight:900;
+ background:linear-gradient(90deg,#fff,#a855f7,#60a5fa);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
 }
 
-nav a:hover {
-  color:var(--accent);
+.hero p{
+ color:var(--muted);
+ line-height:2.2;
+ max-width:580px;
+ margin:20px auto;
+ font-size:14px;
 }
 
-.menu {
+.actions{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
+ margin-top:20px;
+}
+
+.btn{
+ padding:12px 23px;
+ border:1px solid var(--border);
+ border-radius:11px;
+ background:#171727;
+ color:white;
+ cursor:pointer;
+ font-family:inherit;
+ transition:.3s;
+}
+
+.btn:hover{
+ transform:translateY(-3px);
+ border-color:var(--accent);
+ box-shadow:0 0 20px #a855f733;
+}
+
+.primary{
+ background:linear-gradient(120deg,var(--accent),var(--accent2));
+ border:0;
+}
+
+section{padding:55px 0}
+
+.title{font-size:27px;margin-bottom:12px}
+
+.desc{
+ color:var(--muted);
+ font-size:13px;
+ margin-bottom:28px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:18px;
+}
+
+.card,.panel{
+ background:rgba(18,18,33,.88);
+ border:1px solid var(--border);
+ border-radius:18px;
+ padding:24px;
+ transition:.3s;
+}
+
+.card:hover{
+ transform:translateY(-5px);
+ border-color:var(--accent);
+}
+
+.icon{
+ width:48px;
+ height:48px;
+ display:grid;
+ place-items:center;
+ background:#a855f71c;
+ color:var(--accent);
+ font-size:24px;
+ border-radius:14px;
+ margin-bottom:18px;
+}
+
+.card h3{margin-bottom:10px;font-size:17px}
+
+.card p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:2;
+}
+
+.panel{margin-top:15px}
+
+input,textarea{
+ width:100%;
+ padding:14px;
+ border:1px solid var(--border);
+ background:#090914;
+ color:white;
+ outline:none;
+ border-radius:11px;
+ font-family:inherit;
+ margin:8px 0;
+}
+
+input:focus,textarea:focus{border-color:var(--accent)}
+
+.searchrow{
+ display:flex;
+ gap:10px;
+}
+
+.searchrow input{flex:1}
+
+.colors{
+ display:flex;
+ gap:13px;
+ flex-wrap:wrap;
+ margin-top:20px;
+}
+
+.color{
+ width:38px;
+ height:38px;
+ border-radius:50%;
+ border:3px solid #ffffff55;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.color:hover{transform:scale(1.2)}
+
+.clock{
+ direction:ltr;
+ text-align:center;
+ font-size:32px;
+ color:var(--accent);
+ font-weight:800;
+}
+
+.terminal{
+ background:#050509;
+ color:#a3e635;
+ padding:20px;
+ border:1px solid #303044;
+ border-radius:14px;
+ font-family:monospace;
+ min-height:150px;
+ line-height:2;
+ direction:ltr;
+ text-align:left;
+ overflow-wrap:anywhere;
+}
+
+.terminal-input{
+ display:flex;
+ gap:8px;
+ margin-top:10px;
+ direction:ltr;
+}
+
+.terminal-input input{
+ font-family:monospace;
+}
+
+.output{
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ color:#d5d5e5;
+}
+
+footer{
+ padding:35px;
+ text-align:center;
+ color:var(--muted);
+ border-top:1px solid var(--border);
+ font-size:12px;
+}
+
+.modal{
+ position:fixed;
+ inset:0;
+ z-index:30;
+ background:#000c;
+ backdrop-filter:blur(12px);
+ display:none;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+}
+
+.modal.show{display:flex}
+
+.modal-box{
+ width:min(430px,100%);
+ background:#121221;
+ border:1px solid var(--accent);
+ border-radius:20px;
+ padding:28px;
+}
+
+.close{
+ float:left;
+ border:0;
+ background:none;
+ color:white;
+ font-size:23px;
+ cursor:pointer;
+}
+
+#notice{
+ position:fixed;
+ bottom:20px;
+ left:20px;
+ z-index:50;
+ background:#202039;
+ padding:13px 20px;
+ border:1px solid var(--accent);
+ border-radius:12px;
+ display:none;
+ font-size:12px;
+}
+
+#notice.show{display:block}
+
+@media(max-width:700px){
+ nav{
   display:none;
-  background:transparent;
-  border:0;
-  color:white;
-  font-size:24px;
-}
-
-.container {
-  width:min(1100px,90%);
-  margin:auto;
-}
-
-.hero {
-  min-height:600px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
+  position:absolute;
+  top:65px;
+  right:5%;
+  left:5%;
   flex-direction:column;
-  padding:70px 15px;
-}
-
-.eyebrow {
-  color:var(--accent);
-  border:1px solid rgba(168,85,247,.3);
-  padding:8px 18px;
-  border-radius:30px;
-  font-size:12px;
-  letter-spacing:2px;
-  margin-bottom:25px;
-  background:rgba(168,85,247,.08);
-}
-
-.hero h1 {
-  font-size:clamp(42px,8vw,85px);
-  font-weight:900;
-  line-height:1.3;
-  background:linear-gradient(90deg,#fff,var(--accent),#60a5fa);
-  background-clip:text;
-  -webkit-background-clip:text;
-  color:transparent;
-}
-
-.hero p {
-  color:var(--muted);
-  margin:20px auto;
-  max-width:550px;
-  line-height:2;
-  font-size:15px;
-}
-
-.actions {
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  justify-content:center;
-  margin-top:20px;
-}
-
-.btn {
-  padding:13px 25px;
-  border-radius:12px;
+  background:#151522;
   border:1px solid var(--border);
-  cursor:pointer;
-  background:var(--panel);
-  color:white;
-  transition:.3s;
-  font-size:13px;
-}
-
-.btn:hover {
-  transform:translateY(-3px);
-  border-color:var(--accent);
-  box-shadow:0 0 25px rgba(168,85,247,.2);
-}
-
-.primary {
-  background:linear-gradient(120deg,var(--accent),var(--accent2));
-  border:0;
-}
-
-section {
-  padding:65px 0;
-}
-
-.section-title {
-  font-size:27px;
-  margin-bottom:12px;
-}
-
-.section-desc {
-  color:var(--muted);
-  font-size:13px;
-  margin-bottom:30px;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:18px;
-}
-
-.card {
-  padding:25px;
-  background:rgba(17,17,31,.85);
-  border:1px solid var(--border);
-  border-radius:18px;
-  transition:.3s;
-}
-
-.card:hover {
-  transform:translateY(-6px);
-  border-color:var(--accent);
-  box-shadow:0 12px 35px rgba(0,0,0,.25);
-}
-
-.card-icon {
-  width:48px;
-  height:48px;
-  display:grid;
-  place-items:center;
-  border-radius:14px;
-  background:rgba(168,85,247,.13);
-  color:var(--accent);
-  font-size:23px;
-  margin-bottom:20px;
-}
-
-.card h3 {
-  font-size:17px;
-  margin-bottom:10px;
-}
-
-.card p {
-  font-size:12px;
-  color:var(--muted);
-  line-height:2;
-}
-
-.panel {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:20px;
-  padding:25px;
-  margin-top:20px;
-}
-
-.clock {
-  font-size:32px;
-  color:var(--accent);
-  font-weight:800;
-  direction:ltr;
-  text-align:center;
-}
-
-.search-box {
-  display:flex;
-  gap:10px;
-  margin-top:15px;
-}
-
-input {
-  width:100%;
-  background:#090914;
-  border:1px solid var(--border);
-  color:white;
-  padding:14px;
-  border-radius:11px;
-  outline:none;
-}
-
-input:focus {
-  border-color:var(--accent);
-}
-
-.results {
-  margin-top:15px;
-  display:grid;
-  gap:10px;
-}
-
-.result {
-  padding:15px;
-  background:#19192b;
-  border-radius:10px;
-  font-size:13px;
-}
-
-.colors {
-  display:flex;
-  gap:13px;
-  margin-top:20px;
-  flex-wrap:wrap;
-}
-
-.color {
-  width:38px;
-  height:38px;
-  border-radius:50%;
-  border:3px solid rgba(255,255,255,.3);
-  cursor:pointer;
-  transition:.2s;
-}
-
-.color:hover {
-  transform:scale(1.15);
-}
-
-footer {
-  padding:35px;
-  text-align:center;
-  border-top:1px solid var(--border);
-  color:var(--muted);
-  font-size:12px;
-}
-
-/* MODALS */
-
-.modal {
-  position:fixed;
-  inset:0;
-  z-index:30;
-  display:none;
-  justify-content:center;
-  align-items:center;
   padding:20px;
-  background:rgba(0,0,0,.8);
-  backdrop-filter:blur(12px);
-}
-
-.modal.show {
-  display:flex;
-}
-
-.modal-box {
-  width:min(430px,100%);
-  padding:30px;
-  border:1px solid var(--accent);
-  background:#11111f;
-  border-radius:20px;
-  box-shadow:0 0 50px rgba(168,85,247,.18);
-}
-
-.modal-box h2 {
-  margin-bottom:15px;
-}
-
-.modal-box input {
-  margin:10px 0;
-}
-
-.close {
-  float:left;
-  cursor:pointer;
-  color:var(--muted);
-  background:none;
-  border:0;
-  font-size:20px;
-}
-
-.hidden {
-  display:none !important;
-}
-
-#notice {
-  position:fixed;
-  bottom:25px;
-  left:25px;
-  background:#202039;
-  border:1px solid var(--accent);
-  border-radius:12px;
-  padding:14px 20px;
-  font-size:12px;
-  display:none;
-  z-index:50;
-}
-
-#notice.show {
-  display:block;
-}
-
-@media(max-width:700px) {
-  nav {
-    display:none;
-    position:absolute;
-    top:65px;
-    right:5%;
-    left:5%;
-    padding:20px;
-    background:#151522;
-    border:1px solid var(--border);
-    border-radius:15px;
-    flex-direction:column;
-  }
-
-  nav.open {
-    display:flex;
-  }
-
-  .menu {
-    display:block;
-  }
-
-  .search-box {
-    flex-direction:column;
-  }
-
-  .hero {
-    min-height:520px;
-  }
+  border-radius:15px;
+ }
+ nav.open{display:flex}
+ .menu{display:block}
+ .searchrow{flex-direction:column}
+ .hero{min-height:480px}
 }
 </style>
 </head>
@@ -419,177 +370,176 @@ footer {
 <canvas id="particles"></canvas>
 
 <header>
-  <div class="logo">HERO CRAFT</div>
+ <div class="logo">HERO CRAFT</div>
 
-  <nav id="nav">
-    <a href="#home">خانه</a>
-    <a href="#features">قابلیت‌ها</a>
-    <a href="#studio">Theme Studio</a>
-    <a href="#search">جست‌وجو</a>
-    <a href="#about">درباره</a>
-  </nav>
+ <nav id="nav">
+  <a href="#home">خانه</a>
+  <a href="#features">قابلیت‌ها</a>
+  <a href="#google">Google</a>
+  <a href="#terminal">Terminal</a>
+  <a href="#studio">Theme Studio</a>
+  <a href="#about">درباره</a>
+ </nav>
 
-  <button class="menu" onclick="toggleMenu()">☰</button>
+ <button class="menu" onclick="toggleMenu()">☰</button>
 </header>
 
-<main>
-
-<div class="container">
+<main class="container">
 
 <section class="hero" id="home">
-  <div class="eyebrow">WELCOME TO THE NEXT LEVEL</div>
+ <div class="eyebrow">WELCOME TO HERO CRAFT</div>
+ <h1>HERO CRAFT</h1>
+ <p>
+  دنیایی از فناوری، خلاقیت و ابزارهای هوشمند.
+  تجربه‌ای متفاوت از یک وب‌سایت مدرن.
+ </p>
 
-  <h1>HERO CRAFT</h1>
-
-  <p>
-    به دنیای خلاقیت، فناوری و امکانات هوشمند خوش آمدی.
-    اینجا همه‌چیز برای ساختن تجربه‌ای متفاوت طراحی شده است.
-  </p>
-
-  <div class="actions">
-    <a href="#features" class="btn primary">شروع ماجراجویی</a>
-    <button class="btn" onclick="openLogin()">ورود مدیر</button>
-  </div>
+ <div class="actions">
+  <a href="#features" class="btn primary">شروع کن</a>
+  <button class="btn" onclick="openLogin()">اتاق مخفی</button>
+ </div>
 </section>
 
 <section id="features">
-  <h2 class="section-title">قابلیت‌های HERO CRAFT</h2>
-  <p class="section-desc">ابزارهای اختصاصی نسخه دوم</p>
+ <h2 class="title">قابلیت‌های سایت</h2>
+ <p class="desc">ابزارهای اختصاصی HERO CRAFT</p>
 
-  <div class="grid">
+ <div class="grid">
 
-    <div class="card">
-      <div class="card-icon">🔐</div>
-      <h3>Hidden Room</h3>
-      <p>اتاق مدیریتی خصوصی با ورود امن سمت سرور در نسخه بک‌اند.</p>
-    </div>
+  <article class="card">
+   <div class="icon">🔐</div>
+   <h3>Hidden Room</h3>
+   <p>اتاق مدیریتی خصوصی با ورود امن از طریق بک‌اند.</p>
+   <button class="btn" onclick="openLogin()">ورود مدیر</button>
+  </article>
 
-    <div class="card">
-      <div class="card-icon">🎨</div>
-      <h3>Theme Studio</h3>
-      <p>انتخاب رنگ و شخصی‌سازی ظاهر سایت.</p>
-      <button class="btn" onclick="document.querySelector('#studio').scrollIntoView({behavior:'smooth'})">باز کردن</button>
-    </div>
+  <article class="card">
+   <div class="icon">🔎</div>
+   <h3>Google Search</h3>
+   <p>جست‌وجوی مستقیم در موتور جست‌وجوی گوگل.</p>
+   <button class="btn" onclick="location.href='#google'">باز کردن</button>
+  </article>
 
-    <div class="card">
-      <div class="card-icon">🔎</div>
-      <h3>Smart Search</h3>
-      <p>جست‌وجو بین قابلیت‌ها و مطالب موجود در سایت.</p>
-      <button class="btn" onclick="document.querySelector('#search').scrollIntoView({behavior:'smooth'})">جست‌وجو</button>
-    </div>
+  <article class="card">
+   <div class="icon">⌨️</div>
+   <h3>HERO TERMINAL</h3>
+   <p>ترمینال اختصاصی با دستورهای مخصوص سایت.</p>
+   <button class="btn" onclick="location.href='#terminal'">باز کردن</button>
+  </article>
 
-    <div class="card">
-      <div class="card-icon">💾</div>
-      <h3>Database</h3>
-      <p>اتصال به دیتابیس و ذخیره دائمی اطلاعات در بک‌اند.</p>
-    </div>
+  <article class="card">
+   <div class="icon">🎨</div>
+   <h3>Theme Studio</h3>
+   <p>تغییر رنگ و ظاهر سایت با انتخاب دلخواه.</p>
+   <button class="btn" onclick="location.href='#studio'">شخصی‌سازی</button>
+  </article>
 
-    <div class="card">
-      <div class="card-icon">📦</div>
-      <h3>Auto Backup</h3>
-      <p>پشتیبان‌گیری خودکار اطلاعات با سرویس سمت سرور.</p>
-    </div>
+  <article class="card">
+   <div class="icon">🤖</div>
+   <h3>HERO AI</h3>
+   <p>محیط اختصاصی دستیار هوشمند برای اتصال به API.</p>
+   <button class="btn" onclick="location.href='#ai'">باز کردن</button>
+  </article>
 
-    <div class="card">
-      <div class="card-icon">⚡</div>
-      <h3>HERO SYSTEM</h3>
-      <p>مرکز کنترل و مدیریت امکانات سایت.</p>
-    </div>
+ </div>
+</section>
 
+<section id="google">
+ <h2 class="title">🌐 GOOGLE SEARCH</h2>
+ <p class="desc">جست‌وجوی مستقیم در گوگل</p>
+
+ <div class="panel">
+  <form action="https://www.google.com/search" method="GET" target="_blank">
+   <div class="searchrow">
+    <input type="search" name="q" placeholder="عبارت مورد نظرت را جست‌وجو کن..." required>
+    <button class="btn primary" type="submit">جست‌وجو در گوگل</button>
+   </div>
+  </form>
+ </div>
+</section>
+
+<section id="terminal">
+ <h2 class="title">⌨️ HERO TERMINAL</h2>
+ <p class="desc">ترمینال اختصاصی HERO CRAFT</p>
+
+ <div class="panel">
+  <div class="terminal">
+   <div>HERO CRAFT TERMINAL [Version 2.0]</div>
+   <div>Type help to see available commands.</div>
+   <div class="output" id="terminalOutput"></div>
   </div>
+
+  <div class="terminal-input">
+   <input id="command" placeholder="Enter command..." onkeydown="if(event.key==='Enter')runCommand()">
+   <button class="btn primary" onclick="runCommand()">Run</button>
+  </div>
+ </div>
 </section>
 
 <section id="studio">
-  <h2 class="section-title">🎨 Theme Studio</h2>
-  <p class="section-desc">رنگ دلخواه خودت را انتخاب کن.</p>
+ <h2 class="title">🎨 THEME STUDIO</h2>
+ <p class="desc">ظاهر سایتت را شخصی‌سازی کن.</p>
 
-  <div class="panel">
-    <h3>رنگ اصلی سایت</h3>
+ <div class="panel">
+  <h3>انتخاب رنگ اصلی</h3>
 
-    <div class="colors">
-      <button class="color" style="background:#a855f7" onclick="setTheme('#a855f7','#6366f1')"></button>
-      <button class="color" style="background:#38bdf8" onclick="setTheme('#38bdf8','#2563eb')"></button>
-      <button class="color" style="background:#22c55e" onclick="setTheme('#22c55e','#15803d')"></button>
-      <button class="color" style="background:#f43f5e" onclick="setTheme('#f43f5e','#be123c')"></button>
-      <button class="color" style="background:#f59e0b" onclick="setTheme('#f59e0b','#d97706')"></button>
-    </div>
-
-    <p style="color:var(--muted);font-size:12px;margin-top:20px">
-      تنظیمات این نسخه در مرورگر ذخیره می‌شود.
-    </p>
+  <div class="colors">
+   <button class="color" style="background:#a855f7" onclick="setTheme('#a855f7','#6366f1')"></button>
+   <button class="color" style="background:#38bdf8" onclick="setTheme('#38bdf8','#2563eb')"></button>
+   <button class="color" style="background:#22c55e" onclick="setTheme('#22c55e','#15803d')"></button>
+   <button class="color" style="background:#f43f5e" onclick="setTheme('#f43f5e','#be123c')"></button>
+   <button class="color" style="background:#f59e0b" onclick="setTheme('#f59e0b','#d97706')"></button>
   </div>
+ </div>
 </section>
 
-<section id="search">
-  <h2 class="section-title">🔎 Smart Search</h2>
-  <p class="section-desc">در قابلیت‌های HERO CRAFT جست‌وجو کن.</p>
+<section id="ai">
+ <h2 class="title">🤖 HERO AI</h2>
+ <p class="desc">محیط دستیار هوشمند</p>
 
-  <div class="panel">
-    <div class="search-box">
-      <input id="query" placeholder="چی می‌خوای پیدا کنی؟" oninput="searchSite()">
-      <button class="btn primary" onclick="searchSite()">جست‌وجو</button>
-    </div>
-
-    <div id="results" class="results"></div>
-  </div>
+ <div class="panel">
+  <p style="color:var(--muted);line-height:2;font-size:13px">
+   این بخش برای اتصال به هوش مصنوعی آماده شده است.
+   برای دریافت پاسخ واقعی، باید API از طریق بک‌اند متصل شود.
+  </p>
+  <input id="aiQuestion" placeholder="پیامت را بنویس...">
+  <button class="btn primary" onclick="sendAI()">ارسال پیام</button>
+  <div id="aiResult" class="result" style="margin-top:15px"></div>
+ </div>
 </section>
 
 <section id="about">
-  <h2 class="section-title">درباره HERO CRAFT</h2>
+ <h2 class="title">درباره HERO CRAFT</h2>
+ <div class="panel">
+  <p style="color:var(--muted);line-height:2.5">
+   HERO CRAFT یک پروژه شخصی در زمینه طراحی وب و فناوری است.
+   هدف آن ایجاد تجربه‌ای مدرن، سریع و خلاقانه است.
+  </p>
 
-  <div class="panel">
-    <p style="color:var(--muted);line-height:2.5">
-      HERO CRAFT یک پروژه شخصی با هدف ترکیب طراحی مدرن،
-      فناوری و امکانات هوشمند است.
-      نسخه دوم آن با تمرکز بر امنیت، شخصی‌سازی و مدیریت اطلاعات ساخته می‌شود.
-    </p>
-
-    <div style="margin-top:20px">
-      <p style="color:var(--muted)">ساعت زنده</p>
-      <div class="clock" id="clock">00:00:00</div>
-      <p id="date" style="text-align:center;color:var(--muted);margin-top:10px"></p>
-    </div>
-  </div>
+  <p style="margin-top:20px;color:var(--muted)">ساعت زنده</p>
+  <div class="clock" id="clock">00:00:00</div>
+  <p id="date" style="text-align:center;color:var(--muted);margin-top:10px"></p>
+ </div>
 </section>
 
-</div>
 </main>
 
 <footer>
-  HERO CRAFT © 2026 | BUILT FOR CREATIVITY
+ HERO CRAFT © 2026 | DESIGNED FOR CREATIVITY
 </footer>
 
-<!-- LOGIN MODAL -->
-
 <div class="modal" id="loginModal">
-  <div class="modal-box">
-    <button class="close" onclick="closeLogin()">×</button>
-    <h2>🔐 HERO ADMIN</h2>
-    <p style="color:var(--muted);font-size:12px;margin-bottom:15px">
-      ورود به بخش مدیریت
-    </p>
-
-    <input id="username" placeholder="نام کاربری مدیر">
-    <input id="password" type="password" placeholder="رمز عبور">
-
-    <button class="btn primary" style="width:100%" onclick="login()">ورود</button>
-
-    <p id="loginMessage" style="margin-top:15px;color:var(--muted);font-size:12px"></p>
-  </div>
-</div>
-
-<!-- ADMIN MODAL -->
-
-<div class="modal" id="adminModal">
-  <div class="modal-box">
-    <button class="close" onclick="closeAdmin()">×</button>
-    <h2>⚡ HERO ADMIN</h2>
-    <p style="color:#4ade80;margin:15px 0">وضعیت ورود نمایشی در این نسخه</p>
-    <p style="color:var(--muted);font-size:13px;line-height:2">
-      برای فعال شدن ورود امن واقعی، این صفحه باید به بک‌اند Flask متصل شود.
-    </p>
-    <button class="btn" onclick="logout()">خروج</button>
-  </div>
+ <div class="modal-box">
+  <button class="close" onclick="closeLogin()">×</button>
+  <h2>🔐 HIDDEN ROOM</h2>
+  <p style="color:var(--muted);font-size:12px;margin:12px 0">
+   ورود به اتاق مخفی مدیر
+  </p>
+  <input id="username" placeholder="نام کاربری">
+  <input id="password" type="password" placeholder="رمز عبور">
+  <button class="btn primary" style="width:100%" onclick="login()">ورود</button>
+  <p id="loginMessage" style="font-size:12px;color:var(--muted);margin-top:15px"></p>
+ </div>
 </div>
 
 <div id="notice"></div>
@@ -597,177 +547,187 @@ footer {
 <script>
 /* MENU */
 
-function toggleMenu() {
-  document.getElementById('nav').classList.toggle('open');
+function toggleMenu(){
+ document.getElementById('nav').classList.toggle('open');
 }
 
 /* NOTIFICATION */
 
-function notify(message) {
-  const box = document.getElementById('notice');
-  box.textContent = message;
-  box.classList.add('show');
-
-  setTimeout(() => box.classList.remove('show'),2500);
+function notify(text){
+ const n=document.getElementById('notice');
+ n.textContent=text;
+ n.classList.add('show');
+ setTimeout(()=>n.classList.remove('show'),2500);
 }
 
 /* THEME STUDIO */
 
-function setTheme(color,color2) {
-  document.documentElement.style.setProperty('--accent',color);
-  document.documentElement.style.setProperty('--accent2',color2);
-
-  localStorage.setItem('heroAccent',color);
-  localStorage.setItem('heroAccent2',color2);
-
-  notify('تم جدید فعال شد!');
+function setTheme(a,b){
+ document.documentElement.style.setProperty('--accent',a);
+ document.documentElement.style.setProperty('--accent2',b);
+ localStorage.setItem('heroAccent',a);
+ localStorage.setItem('heroAccent2',b);
+ notify('Theme changed successfully!');
 }
 
-const savedAccent = localStorage.getItem('heroAccent');
-const savedAccent2 = localStorage.getItem('heroAccent2');
-
-if(savedAccent) {
-  document.documentElement.style.setProperty('--accent',savedAccent);
-  document.documentElement.style.setProperty('--accent2',savedAccent2 || savedAccent);
+const saved=localStorage.getItem('heroAccent');
+if(saved){
+ setTheme(saved,localStorage.getItem('heroAccent2')||saved);
 }
 
-/* SEARCH */
+/* TERMINAL */
 
-const items = [
-  {name:'Hidden Room',desc:'اتاق مخفی مدیریتی و ورود امن'},
-  {name:'Theme Studio',desc:'تغییر رنگ و ظاهر سایت'},
-  {name:'Smart Search',desc:'جست‌وجوی قابلیت‌ها'},
-  {name:'Database',desc:'ذخیره اطلاعات در دیتابیس'},
-  {name:'Auto Backup',desc:'پشتیبان‌گیری خودکار'},
-  {name:'HERO SYSTEM',desc:'مرکز کنترل سایت'}
-];
+const output=document.getElementById('terminalOutput');
 
-function searchSite() {
-  const q = document.getElementById('query').value.trim().toLowerCase();
-  const results = document.getElementById('results');
+function print(text){
+ output.textContent += '\n' + text;
+}
 
-  results.replaceChildren();
+function runCommand(){
+ const input=document.getElementById('command');
+ const cmd=input.value.trim().toLowerCase();
+ input.value='';
 
-  if(!q) return;
+ if(!cmd)return;
 
-  const found = items.filter(item =>
-    (item.name+' '+item.desc).toLowerCase().includes(q)
-  );
+ print('> '+cmd);
 
-  if(found.length === 0) {
-    results.textContent = 'موردی پیدا نشد.';
-    return;
-  }
+ switch(cmd){
+  case 'help':
+   print('Available commands:\nhelp\nabout\nversion\nclock\ntheme\nclear\nhome');
+   break;
+  case 'about':
+   print('HERO CRAFT - Personal Web Project');
+   break;
+  case 'version':
+   print('HERO CRAFT V2.0');
+   break;
+  case 'clock':
+   print(new Date().toLocaleString());
+   break;
+  case 'theme':
+   print('Theme Studio is available on the website.');
+   break;
+  case 'clear':
+   output.textContent='';
+   break;
+  case 'home':
+   window.location.href='#home';
+   break;
+  default:
+   print('Unknown command. Type help.');
+ }
+}
 
-  found.forEach(item => {
-    const card = document.createElement('div');
-    card.className = 'result';
+/* AI DEMO */
 
-    const title = document.createElement('strong');
-    const desc = document.createElement('p');
+function sendAI(){
+ const q=document.getElementById('aiQuestion').value.trim();
+ const result=document.getElementById('aiResult');
 
-    title.textContent = item.name;
-    desc.textContent = item.desc;
+ if(!q){
+  result.textContent='لطفاً یک پیام بنویس.';
+  return;
+ }
 
-    card.append(title,desc);
-    results.appendChild(card);
+ result.textContent='برای دریافت پاسخ هوشمند واقعی، باید این بخش به API بک‌اند متصل شود.';
+}
+
+/* ADMIN LOGIN */
+
+function openLogin(){
+ document.getElementById('loginModal').classList.add('show');
+}
+
+function closeLogin(){
+ document.getElementById('loginModal').classList.remove('show');
+}
+
+async function login(){
+ const username=document.getElementById('username').value.trim();
+ const password=document.getElementById('password').value;
+ const message=document.getElementById('loginMessage');
+
+ if(!username||!password){
+  message.textContent='نام کاربری و رمز عبور را وارد کن.';
+  return;
+ }
+
+ try{
+  const csrfResponse=await fetch('/api/csrf',{credentials:'same-origin'});
+  if(!csrfResponse.ok)throw new Error();
+  const csrf=await csrfResponse.json();
+
+  const response=await fetch('/api/login',{
+   method:'POST',
+   credentials:'same-origin',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({username,password})
   });
+
+  if(!response.ok)throw new Error();
+
+  message.textContent='ورود موفق!';
+  window.location.href='/admin';
+ }catch(e){
+  message.textContent='بک‌اند در دسترس نیست یا اطلاعات ورود صحیح نیست.';
+ }
 }
 
 /* CLOCK */
 
-function updateClock() {
-  const now = new Date();
-
-  document.getElementById('clock').textContent =
-    now.toLocaleTimeString('fa-IR');
-
-  document.getElementById('date').textContent =
-    now.toLocaleDateString('fa-IR',{dateStyle:'full'});
+function updateClock(){
+ const now=new Date();
+ document.getElementById('clock').textContent=now.toLocaleTimeString('fa-IR');
+ document.getElementById('date').textContent=now.toLocaleDateString('fa-IR',{dateStyle:'full'});
 }
 
 updateClock();
 setInterval(updateClock,1000);
 
-/* DEMO LOGIN */
-
-function openLogin() {
-  document.getElementById('loginModal').classList.add('show');
-}
-
-function closeLogin() {
-  document.getElementById('loginModal').classList.remove('show');
-}
-
-function closeAdmin() {
-  document.getElementById('adminModal').classList.remove('show');
-}
-
-async function login() {
-  const username = document.getElementById('username').value;
-  const password = document.getElementById('password').value;
-  const message = document.getElementById('loginMessage');
-
-  // این نسخه فقط نمایشی است.
-  // رمز عبور را در HTML قرار نده.
-  if(username.trim() && password.trim()) {
-    message.textContent =
-      'این نسخه ورود واقعی ندارد. برای ورود امن، بک‌اند لازم است.';
-  } else {
-    message.textContent = 'اطلاعات ورود را وارد کن.';
-  }
-}
-
-function logout() {
-  closeAdmin();
-  notify('از پنل خارج شدی.');
-}
-
 /* PARTICLE CURSOR */
 
-const canvas = document.getElementById('particles');
-const ctx = canvas.getContext('2d');
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+let dots=[];
 
-let dots = [];
-
-function resizeCanvas() {
-  canvas.width = window.innerWidth * devicePixelRatio;
-  canvas.height = window.innerHeight * devicePixelRatio;
-  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+function resize(){
+ canvas.width=innerWidth*devicePixelRatio;
+ canvas.height=innerHeight*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
 }
 
-resizeCanvas();
-window.addEventListener('resize',resizeCanvas);
+resize();
+addEventListener('resize',resize);
 
-window.addEventListener('mousemove',e => {
-  for(let i=0;i<2;i++) {
-    dots.push({
-      x:e.clientX,
-      y:e.clientY,
-      size:Math.random()*3+1,
-      life:1,
-      vx:(Math.random()-.5)*2,
-      vy:(Math.random()-.5)*2
-    });
-  }
+addEventListener('mousemove',e=>{
+ for(let i=0;i<2;i++){
+  dots.push({
+   x:e.clientX,y:e.clientY,
+   vx:(Math.random()-.5)*2,
+   vy:(Math.random()-.5)*2,
+   life:1,
+   size:Math.random()*3+1
+  });
+ }
 });
 
-function animate() {
-  ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+function animate(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
 
-  dots.forEach(dot => {
-    dot.x += dot.vx;
-    dot.y += dot.vy;
-    dot.life -= .018;
+ dots.forEach(d=>{
+  d.x+=d.vx;
+  d.y+=d.vy;
+  d.life-=.025;
 
-    ctx.beginPath();
-    ctx.arc(dot.x,dot.y,dot.size,0,Math.PI*2);
-    ctx.fillStyle = `rgba(168,85,247,${dot.life})`;
-    ctx.fill();
-  });
+  ctx.beginPath();
+  ctx.arc(d.x,d.y,d.size,0,Math.PI*2);
+  ctx.fillStyle=`rgba(168,85,247,${d.life})`;
+  ctx.fill();
+ });
 
-  dots = dots.filter(dot => dot.life > 0);
-  requestAnimationFrame(animate);
+ dots=dots.filter(d=>d.life>0);
+ requestAnimationFrame(animate);
 }
 
 animate();
