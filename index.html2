@@ -1,0 +1,777 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090912">
+<title>HERO CRAFT V2</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --accent:#a855f7;
+  --accent2:#6366f1;
+  --bg:#080811;
+  --panel:#11111f;
+  --text:#f7f3ff;
+  --muted:#9895ad;
+  --border:rgba(255,255,255,.09);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  font-family:'Vazirmatn',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  transition:.3s;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+  radial-gradient(circle at 15% 15%,rgba(168,85,247,.13),transparent 30%),
+  radial-gradient(circle at 85% 70%,rgba(99,102,241,.12),transparent 35%);
+  pointer-events:none;
+  z-index:-1;
+}
+
+#particles {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:5;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button,input {
+  font-family:inherit;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(8,8,17,.83);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:16px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:1px;
+  color:var(--accent);
+  text-shadow:0 0 20px var(--accent);
+}
+
+nav {
+  display:flex;
+  gap:25px;
+  align-items:center;
+}
+
+nav a {
+  font-size:13px;
+  color:var(--muted);
+  transition:.3s;
+}
+
+nav a:hover {
+  color:var(--accent);
+}
+
+.menu {
+  display:none;
+  background:transparent;
+  border:0;
+  color:white;
+  font-size:24px;
+}
+
+.container {
+  width:min(1100px,90%);
+  margin:auto;
+}
+
+.hero {
+  min-height:600px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  flex-direction:column;
+  padding:70px 15px;
+}
+
+.eyebrow {
+  color:var(--accent);
+  border:1px solid rgba(168,85,247,.3);
+  padding:8px 18px;
+  border-radius:30px;
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:25px;
+  background:rgba(168,85,247,.08);
+}
+
+.hero h1 {
+  font-size:clamp(42px,8vw,85px);
+  font-weight:900;
+  line-height:1.3;
+  background:linear-gradient(90deg,#fff,var(--accent),#60a5fa);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero p {
+  color:var(--muted);
+  margin:20px auto;
+  max-width:550px;
+  line-height:2;
+  font-size:15px;
+}
+
+.actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top:20px;
+}
+
+.btn {
+  padding:13px 25px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  cursor:pointer;
+  background:var(--panel);
+  color:white;
+  transition:.3s;
+  font-size:13px;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+  border-color:var(--accent);
+  box-shadow:0 0 25px rgba(168,85,247,.2);
+}
+
+.primary {
+  background:linear-gradient(120deg,var(--accent),var(--accent2));
+  border:0;
+}
+
+section {
+  padding:65px 0;
+}
+
+.section-title {
+  font-size:27px;
+  margin-bottom:12px;
+}
+
+.section-desc {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:30px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
+}
+
+.card {
+  padding:25px;
+  background:rgba(17,17,31,.85);
+  border:1px solid var(--border);
+  border-radius:18px;
+  transition:.3s;
+}
+
+.card:hover {
+  transform:translateY(-6px);
+  border-color:var(--accent);
+  box-shadow:0 12px 35px rgba(0,0,0,.25);
+}
+
+.card-icon {
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:rgba(168,85,247,.13);
+  color:var(--accent);
+  font-size:23px;
+  margin-bottom:20px;
+}
+
+.card h3 {
+  font-size:17px;
+  margin-bottom:10px;
+}
+
+.card p {
+  font-size:12px;
+  color:var(--muted);
+  line-height:2;
+}
+
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:25px;
+  margin-top:20px;
+}
+
+.clock {
+  font-size:32px;
+  color:var(--accent);
+  font-weight:800;
+  direction:ltr;
+  text-align:center;
+}
+
+.search-box {
+  display:flex;
+  gap:10px;
+  margin-top:15px;
+}
+
+input {
+  width:100%;
+  background:#090914;
+  border:1px solid var(--border);
+  color:white;
+  padding:14px;
+  border-radius:11px;
+  outline:none;
+}
+
+input:focus {
+  border-color:var(--accent);
+}
+
+.results {
+  margin-top:15px;
+  display:grid;
+  gap:10px;
+}
+
+.result {
+  padding:15px;
+  background:#19192b;
+  border-radius:10px;
+  font-size:13px;
+}
+
+.colors {
+  display:flex;
+  gap:13px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+
+.color {
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:3px solid rgba(255,255,255,.3);
+  cursor:pointer;
+  transition:.2s;
+}
+
+.color:hover {
+  transform:scale(1.15);
+}
+
+footer {
+  padding:35px;
+  text-align:center;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* MODALS */
+
+.modal {
+  position:fixed;
+  inset:0;
+  z-index:30;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:rgba(0,0,0,.8);
+  backdrop-filter:blur(12px);
+}
+
+.modal.show {
+  display:flex;
+}
+
+.modal-box {
+  width:min(430px,100%);
+  padding:30px;
+  border:1px solid var(--accent);
+  background:#11111f;
+  border-radius:20px;
+  box-shadow:0 0 50px rgba(168,85,247,.18);
+}
+
+.modal-box h2 {
+  margin-bottom:15px;
+}
+
+.modal-box input {
+  margin:10px 0;
+}
+
+.close {
+  float:left;
+  cursor:pointer;
+  color:var(--muted);
+  background:none;
+  border:0;
+  font-size:20px;
+}
+
+.hidden {
+  display:none !important;
+}
+
+#notice {
+  position:fixed;
+  bottom:25px;
+  left:25px;
+  background:#202039;
+  border:1px solid var(--accent);
+  border-radius:12px;
+  padding:14px 20px;
+  font-size:12px;
+  display:none;
+  z-index:50;
+}
+
+#notice.show {
+  display:block;
+}
+
+@media(max-width:700px) {
+  nav {
+    display:none;
+    position:absolute;
+    top:65px;
+    right:5%;
+    left:5%;
+    padding:20px;
+    background:#151522;
+    border:1px solid var(--border);
+    border-radius:15px;
+    flex-direction:column;
+  }
+
+  nav.open {
+    display:flex;
+  }
+
+  .menu {
+    display:block;
+  }
+
+  .search-box {
+    flex-direction:column;
+  }
+
+  .hero {
+    min-height:520px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+  <div class="logo">HERO CRAFT</div>
+
+  <nav id="nav">
+    <a href="#home">خانه</a>
+    <a href="#features">قابلیت‌ها</a>
+    <a href="#studio">Theme Studio</a>
+    <a href="#search">جست‌وجو</a>
+    <a href="#about">درباره</a>
+  </nav>
+
+  <button class="menu" onclick="toggleMenu()">☰</button>
+</header>
+
+<main>
+
+<div class="container">
+
+<section class="hero" id="home">
+  <div class="eyebrow">WELCOME TO THE NEXT LEVEL</div>
+
+  <h1>HERO CRAFT</h1>
+
+  <p>
+    به دنیای خلاقیت، فناوری و امکانات هوشمند خوش آمدی.
+    اینجا همه‌چیز برای ساختن تجربه‌ای متفاوت طراحی شده است.
+  </p>
+
+  <div class="actions">
+    <a href="#features" class="btn primary">شروع ماجراجویی</a>
+    <button class="btn" onclick="openLogin()">ورود مدیر</button>
+  </div>
+</section>
+
+<section id="features">
+  <h2 class="section-title">قابلیت‌های HERO CRAFT</h2>
+  <p class="section-desc">ابزارهای اختصاصی نسخه دوم</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-icon">🔐</div>
+      <h3>Hidden Room</h3>
+      <p>اتاق مدیریتی خصوصی با ورود امن سمت سرور در نسخه بک‌اند.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🎨</div>
+      <h3>Theme Studio</h3>
+      <p>انتخاب رنگ و شخصی‌سازی ظاهر سایت.</p>
+      <button class="btn" onclick="document.querySelector('#studio').scrollIntoView({behavior:'smooth'})">باز کردن</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🔎</div>
+      <h3>Smart Search</h3>
+      <p>جست‌وجو بین قابلیت‌ها و مطالب موجود در سایت.</p>
+      <button class="btn" onclick="document.querySelector('#search').scrollIntoView({behavior:'smooth'})">جست‌وجو</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">💾</div>
+      <h3>Database</h3>
+      <p>اتصال به دیتابیس و ذخیره دائمی اطلاعات در بک‌اند.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📦</div>
+      <h3>Auto Backup</h3>
+      <p>پشتیبان‌گیری خودکار اطلاعات با سرویس سمت سرور.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>HERO SYSTEM</h3>
+      <p>مرکز کنترل و مدیریت امکانات سایت.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="studio">
+  <h2 class="section-title">🎨 Theme Studio</h2>
+  <p class="section-desc">رنگ دلخواه خودت را انتخاب کن.</p>
+
+  <div class="panel">
+    <h3>رنگ اصلی سایت</h3>
+
+    <div class="colors">
+      <button class="color" style="background:#a855f7" onclick="setTheme('#a855f7','#6366f1')"></button>
+      <button class="color" style="background:#38bdf8" onclick="setTheme('#38bdf8','#2563eb')"></button>
+      <button class="color" style="background:#22c55e" onclick="setTheme('#22c55e','#15803d')"></button>
+      <button class="color" style="background:#f43f5e" onclick="setTheme('#f43f5e','#be123c')"></button>
+      <button class="color" style="background:#f59e0b" onclick="setTheme('#f59e0b','#d97706')"></button>
+    </div>
+
+    <p style="color:var(--muted);font-size:12px;margin-top:20px">
+      تنظیمات این نسخه در مرورگر ذخیره می‌شود.
+    </p>
+  </div>
+</section>
+
+<section id="search">
+  <h2 class="section-title">🔎 Smart Search</h2>
+  <p class="section-desc">در قابلیت‌های HERO CRAFT جست‌وجو کن.</p>
+
+  <div class="panel">
+    <div class="search-box">
+      <input id="query" placeholder="چی می‌خوای پیدا کنی؟" oninput="searchSite()">
+      <button class="btn primary" onclick="searchSite()">جست‌وجو</button>
+    </div>
+
+    <div id="results" class="results"></div>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">درباره HERO CRAFT</h2>
+
+  <div class="panel">
+    <p style="color:var(--muted);line-height:2.5">
+      HERO CRAFT یک پروژه شخصی با هدف ترکیب طراحی مدرن،
+      فناوری و امکانات هوشمند است.
+      نسخه دوم آن با تمرکز بر امنیت، شخصی‌سازی و مدیریت اطلاعات ساخته می‌شود.
+    </p>
+
+    <div style="margin-top:20px">
+      <p style="color:var(--muted)">ساعت زنده</p>
+      <div class="clock" id="clock">00:00:00</div>
+      <p id="date" style="text-align:center;color:var(--muted);margin-top:10px"></p>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  HERO CRAFT © 2026 | BUILT FOR CREATIVITY
+</footer>
+
+<!-- LOGIN MODAL -->
+
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeLogin()">×</button>
+    <h2>🔐 HERO ADMIN</h2>
+    <p style="color:var(--muted);font-size:12px;margin-bottom:15px">
+      ورود به بخش مدیریت
+    </p>
+
+    <input id="username" placeholder="نام کاربری مدیر">
+    <input id="password" type="password" placeholder="رمز عبور">
+
+    <button class="btn primary" style="width:100%" onclick="login()">ورود</button>
+
+    <p id="loginMessage" style="margin-top:15px;color:var(--muted);font-size:12px"></p>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+
+<div class="modal" id="adminModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeAdmin()">×</button>
+    <h2>⚡ HERO ADMIN</h2>
+    <p style="color:#4ade80;margin:15px 0">وضعیت ورود نمایشی در این نسخه</p>
+    <p style="color:var(--muted);font-size:13px;line-height:2">
+      برای فعال شدن ورود امن واقعی، این صفحه باید به بک‌اند Flask متصل شود.
+    </p>
+    <button class="btn" onclick="logout()">خروج</button>
+  </div>
+</div>
+
+<div id="notice"></div>
+
+<script>
+/* MENU */
+
+function toggleMenu() {
+  document.getElementById('nav').classList.toggle('open');
+}
+
+/* NOTIFICATION */
+
+function notify(message) {
+  const box = document.getElementById('notice');
+  box.textContent = message;
+  box.classList.add('show');
+
+  setTimeout(() => box.classList.remove('show'),2500);
+}
+
+/* THEME STUDIO */
+
+function setTheme(color,color2) {
+  document.documentElement.style.setProperty('--accent',color);
+  document.documentElement.style.setProperty('--accent2',color2);
+
+  localStorage.setItem('heroAccent',color);
+  localStorage.setItem('heroAccent2',color2);
+
+  notify('تم جدید فعال شد!');
+}
+
+const savedAccent = localStorage.getItem('heroAccent');
+const savedAccent2 = localStorage.getItem('heroAccent2');
+
+if(savedAccent) {
+  document.documentElement.style.setProperty('--accent',savedAccent);
+  document.documentElement.style.setProperty('--accent2',savedAccent2 || savedAccent);
+}
+
+/* SEARCH */
+
+const items = [
+  {name:'Hidden Room',desc:'اتاق مخفی مدیریتی و ورود امن'},
+  {name:'Theme Studio',desc:'تغییر رنگ و ظاهر سایت'},
+  {name:'Smart Search',desc:'جست‌وجوی قابلیت‌ها'},
+  {name:'Database',desc:'ذخیره اطلاعات در دیتابیس'},
+  {name:'Auto Backup',desc:'پشتیبان‌گیری خودکار'},
+  {name:'HERO SYSTEM',desc:'مرکز کنترل سایت'}
+];
+
+function searchSite() {
+  const q = document.getElementById('query').value.trim().toLowerCase();
+  const results = document.getElementById('results');
+
+  results.replaceChildren();
+
+  if(!q) return;
+
+  const found = items.filter(item =>
+    (item.name+' '+item.desc).toLowerCase().includes(q)
+  );
+
+  if(found.length === 0) {
+    results.textContent = 'موردی پیدا نشد.';
+    return;
+  }
+
+  found.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'result';
+
+    const title = document.createElement('strong');
+    const desc = document.createElement('p');
+
+    title.textContent = item.name;
+    desc.textContent = item.desc;
+
+    card.append(title,desc);
+    results.appendChild(card);
+  });
+}
+
+/* CLOCK */
+
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById('clock').textContent =
+    now.toLocaleTimeString('fa-IR');
+
+  document.getElementById('date').textContent =
+    now.toLocaleDateString('fa-IR',{dateStyle:'full'});
+}
+
+updateClock();
+setInterval(updateClock,1000);
+
+/* DEMO LOGIN */
+
+function openLogin() {
+  document.getElementById('loginModal').classList.add('show');
+}
+
+function closeLogin() {
+  document.getElementById('loginModal').classList.remove('show');
+}
+
+function closeAdmin() {
+  document.getElementById('adminModal').classList.remove('show');
+}
+
+async function login() {
+  const username = document.getElementById('username').value;
+  const password = document.getElementById('password').value;
+  const message = document.getElementById('loginMessage');
+
+  // این نسخه فقط نمایشی است.
+  // رمز عبور را در HTML قرار نده.
+  if(username.trim() && password.trim()) {
+    message.textContent =
+      'این نسخه ورود واقعی ندارد. برای ورود امن، بک‌اند لازم است.';
+  } else {
+    message.textContent = 'اطلاعات ورود را وارد کن.';
+  }
+}
+
+function logout() {
+  closeAdmin();
+  notify('از پنل خارج شدی.');
+}
+
+/* PARTICLE CURSOR */
+
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+
+let dots = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth * devicePixelRatio;
+  canvas.height = window.innerHeight * devicePixelRatio;
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+
+resizeCanvas();
+window.addEventListener('resize',resizeCanvas);
+
+window.addEventListener('mousemove',e => {
+  for(let i=0;i<2;i++) {
+    dots.push({
+      x:e.clientX,
+      y:e.clientY,
+      size:Math.random()*3+1,
+      life:1,
+      vx:(Math.random()-.5)*2,
+      vy:(Math.random()-.5)*2
+    });
+  }
+});
+
+function animate() {
+  ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+
+  dots.forEach(dot => {
+    dot.x += dot.vx;
+    dot.y += dot.vy;
+    dot.life -= .018;
+
+    ctx.beginPath();
+    ctx.arc(dot.x,dot.y,dot.size,0,Math.PI*2);
+    ctx.fillStyle = `rgba(168,85,247,${dot.life})`;
+    ctx.fill();
+  });
+
+  dots = dots.filter(dot => dot.life > 0);
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
