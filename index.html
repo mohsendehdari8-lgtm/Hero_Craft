@@ -4,696 +4,773 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080812">
-<meta name="description" content="HERO CRAFT | دنیای خلاقیت، تکنولوژی و برنامه نویسی">
-<title>HERO CRAFT | Official Website</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#090912">
+<title>HERO CRAFT V2</title>
 
 <style>
-:root{
- --bg:#080812;
- --card:#111122;
- --purple:#965cff;
- --blue:#38bdf8;
- --text:#f6f4ff;
- --muted:#9695ae;
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --accent:#a855f7;
+  --accent2:#6366f1;
+  --bg:#080811;
+  --panel:#11111f;
+  --text:#f7f3ff;
+  --muted:#9895ad;
+  --border:rgba(255,255,255,.09);
 }
 
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
-html{scroll-behavior:smooth}
-
-body{
- font-family:'Vazirmatn',sans-serif;
- background:var(--bg);
- color:var(--text);
- overflow-x:hidden;
- cursor:none;
+body {
+  font-family:'Vazirmatn',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  transition:.3s;
 }
 
-a,button{cursor:none}
-
-body::before{
- content:"";
- position:fixed;
- width:500px;
- height:500px;
- top:-180px;
- right:-100px;
- background:#7439ff;
- filter:blur(180px);
- opacity:.18;
- pointer-events:none;
- z-index:-1;
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+  radial-gradient(circle at 15% 15%,rgba(168,85,247,.13),transparent 30%),
+  radial-gradient(circle at 85% 70%,rgba(99,102,241,.12),transparent 35%);
+  pointer-events:none;
+  z-index:-1;
 }
 
-body::after{
- content:"";
- position:fixed;
- width:400px;
- height:400px;
- bottom:-200px;
- left:-100px;
- background:#087dff;
- filter:blur(170px);
- opacity:.15;
- pointer-events:none;
- z-index:-1;
+#particles {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:5;
 }
 
-/* CUSTOM CURSOR */
-
-.cursor{
- position:fixed;
- width:13px;
- height:13px;
- border-radius:50%;
- background:#b58cff;
- box-shadow:0 0 15px #965cff,0 0 35px #965cff;
- pointer-events:none;
- z-index:99999;
- transform:translate(-50%,-50%);
- display:none;
+a {
+  color:inherit;
+  text-decoration:none;
 }
 
-.cursor-ring{
- position:fixed;
- width:38px;
- height:38px;
- border:1px solid #a77aff;
- border-radius:50%;
- pointer-events:none;
- z-index:99998;
- transform:translate(-50%,-50%);
- transition:width .2s,height .2s;
- display:none;
+button,input {
+  font-family:inherit;
 }
 
-.particle{
- position:fixed;
- width:5px;
- height:5px;
- border-radius:50%;
- background:#a77aff;
- box-shadow:0 0 12px #965cff;
- pointer-events:none;
- z-index:99990;
- animation:particleFade .75s ease-out forwards;
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(8,8,17,.83);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:16px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 }
 
-@keyframes particleFade{
- 0%{opacity:1;transform:scale(1)}
- 100%{opacity:0;transform:translate(var(--x),var(--y)) scale(0)}
+.logo {
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:1px;
+  color:var(--accent);
+  text-shadow:0 0 20px var(--accent);
 }
 
-/* NAVBAR */
-
-nav{
- position:fixed;
- top:0;
- left:0;
- width:100%;
- z-index:1000;
- padding:18px 8%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- background:#080812c9;
- backdrop-filter:blur(20px);
- border-bottom:1px solid #ffffff0c;
+nav {
+  display:flex;
+  gap:25px;
+  align-items:center;
 }
 
-.logo{
- font-size:24px;
- font-weight:900;
- letter-spacing:2px;
- background:linear-gradient(90deg,#a77aff,#38bdf8);
- -webkit-background-clip:text;
- color:transparent;
+nav a {
+  font-size:13px;
+  color:var(--muted);
+  transition:.3s;
 }
 
-.nav-links{
- display:flex;
- gap:30px;
+nav a:hover {
+  color:var(--accent);
 }
 
-.nav-links a{
- color:#aaa9bf;
- text-decoration:none;
- font-size:14px;
- transition:.3s;
-}
-
-.nav-links a:hover{color:white}
-
-.menu-btn{
- display:none;
- background:none;
- border:0;
- color:white;
- font-size:25px;
-}
-
-/* HERO */
-
-.hero{
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
- padding:120px 20px 70px;
- position:relative;
-}
-
-.hero-content{
- max-width:850px;
- animation:appear 1s ease;
-}
-
-@keyframes appear{
- from{opacity:0;transform:translateY(35px)}
- to{opacity:1;transform:translateY(0)}
-}
-
-.status{
- display:inline-flex;
- align-items:center;
- gap:10px;
- padding:10px 20px;
- border:1px solid #965cff55;
- border-radius:50px;
- color:#c6aaff;
- background:#965cff13;
- font-size:13px;
-}
-
-.status-dot{
- width:8px;
- height:8px;
- background:#8bffb0;
- border-radius:50%;
- box-shadow:0 0 12px #8bffb0;
-}
-
-.hero h1{
- font-size:clamp(55px,10vw,105px);
- font-weight:900;
- line-height:1.3;
- margin:25px 0;
-}
-
-.gradient{
- background:linear-gradient(90deg,#a77aff,#38bdf8,#a77aff);
- background-size:200%;
- -webkit-background-clip:text;
- color:transparent;
- animation:gradientMove 5s linear infinite;
-}
-
-@keyframes gradientMove{
- to{background-position:200%}
-}
-
-.hero p{
- color:var(--muted);
- font-size:17px;
- line-height:2.3;
- max-width:650px;
- margin:auto;
-}
-
-.hero-buttons{
- display:flex;
- justify-content:center;
- gap:15px;
- flex-wrap:wrap;
- margin-top:35px;
-}
-
-.btn{
- display:inline-block;
- padding:14px 28px;
- border-radius:12px;
- text-decoration:none;
- font-weight:700;
- transition:.3s;
-}
-
-.btn-primary{
- background:linear-gradient(100deg,#824cff,#397bff);
- color:white;
- box-shadow:0 5px 30px #824cff35;
-}
-
-.btn-outline{
- border:1px solid #ffffff30;
- color:white;
-}
-
-.btn:hover{
- transform:translateY(-5px);
- box-shadow:0 10px 35px #824cff55;
-}
-
-.scroll{
- margin-top:75px;
- color:#85839d;
- font-size:12px;
-}
-
-/* GENERAL SECTIONS */
-
-section{
- padding:100px 9%;
-}
-
-.section-title{
- text-align:center;
- font-size:36px;
- font-weight:900;
-}
-
-.section-sub{
- text-align:center;
- color:var(--muted);
- margin-top:12px;
- margin-bottom:50px;
- font-size:14px;
-}
-
-/* ABOUT */
-
-.about-card{
- max-width:850px;
- margin:auto;
- padding:40px;
- background:linear-gradient(135deg,#17142b,#10182a);
- border:1px solid #ffffff13;
- border-radius:25px;
- text-align:center;
- line-height:2.6;
- color:#b8b5cb;
-}
-
-/* SKILLS */
-
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:20px;
-}
-
-.card{
- padding:30px;
- background:linear-gradient(145deg,#151529,#10101d);
- border:1px solid #ffffff12;
- border-radius:20px;
- transition:.35s;
- position:relative;
- overflow:hidden;
-}
-
-.card::before{
- content:"";
- position:absolute;
- top:0;
- right:0;
- width:100%;
- height:2px;
- background:linear-gradient(90deg,transparent,#965cff,#38bdf8,transparent);
- opacity:0;
- transition:.3s;
-}
-
-.card:hover{
- transform:translateY(-9px);
- border-color:#965cff88;
- box-shadow:0 15px 40px #0005;
-}
-
-.card:hover::before{opacity:1}
-
-.card-icon{
- font-size:36px;
- margin-bottom:18px;
-}
-
-.card h3{
- font-size:19px;
- margin-bottom:12px;
-}
-
-.card p{
- color:var(--muted);
- font-size:14px;
- line-height:2.2;
-}
-
-/* PROJECTS */
-
-.project{
- padding:28px;
- background:#111120;
- border:1px solid #ffffff13;
- border-radius:18px;
- transition:.3s;
-}
-
-.project:hover{
- border-color:#38bdf8;
- transform:translateY(-5px);
-}
-
-.project-tag{
- color:#a78bfa;
- font-size:12px;
- margin-bottom:15px;
- display:block;
-}
-
-/* CONTACT */
-
-.contact-box{
- text-align:center;
- padding:60px 20px;
- background:linear-gradient(135deg,#241344,#101d37);
- border:1px solid #a77aff33;
- border-radius:25px;
-}
-
-.contact-box h2{
- font-size:30px;
- margin-bottom:15px;
-}
-
-.contact-box p{
- color:#aaa9bf;
- margin-bottom:25px;
-}
-
-/* FOOTER */
-
-footer{
- text-align:center;
- padding:30px;
- border-top:1px solid #ffffff12;
- color:#74738d;
- font-size:13px;
-}
-
-#clock{
- margin-top:25px;
- color:#b89aff;
- font-size:14px;
-}
-
-/* MOBILE */
-
-@media(max-width:750px){
-
- body{cursor:auto}
- a,button{cursor:pointer}
-
- .cursor,.cursor-ring{display:none!important}
-
- nav{padding:15px 6%}
-
- .menu-btn{display:block}
-
- .nav-links{
+.menu {
   display:none;
-  position:absolute;
-  top:65px;
-  right:0;
-  width:100%;
-  padding:25px;
-  background:#111120;
-  flex-direction:column;
+  background:transparent;
+  border:0;
+  color:white;
+  font-size:24px;
+}
+
+.container {
+  width:min(1100px,90%);
+  margin:auto;
+}
+
+.hero {
+  min-height:600px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   text-align:center;
-  gap:22px;
- }
+  flex-direction:column;
+  padding:70px 15px;
+}
 
- .nav-links.show{display:flex}
+.eyebrow {
+  color:var(--accent);
+  border:1px solid rgba(168,85,247,.3);
+  padding:8px 18px;
+  border-radius:30px;
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:25px;
+  background:rgba(168,85,247,.08);
+}
 
- section{padding:75px 6%}
+.hero h1 {
+  font-size:clamp(42px,8vw,85px);
+  font-weight:900;
+  line-height:1.3;
+  background:linear-gradient(90deg,#fff,var(--accent),#60a5fa);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
 
- .hero h1{font-size:54px}
+.hero p {
+  color:var(--muted);
+  margin:20px auto;
+  max-width:550px;
+  line-height:2;
+  font-size:15px;
+}
 
- .hero p{font-size:15px}
+.actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top:20px;
+}
 
- .about-card{padding:25px}
+.btn {
+  padding:13px 25px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  cursor:pointer;
+  background:var(--panel);
+  color:white;
+  transition:.3s;
+  font-size:13px;
+}
 
+.btn:hover {
+  transform:translateY(-3px);
+  border-color:var(--accent);
+  box-shadow:0 0 25px rgba(168,85,247,.2);
+}
+
+.primary {
+  background:linear-gradient(120deg,var(--accent),var(--accent2));
+  border:0;
+}
+
+section {
+  padding:65px 0;
+}
+
+.section-title {
+  font-size:27px;
+  margin-bottom:12px;
+}
+
+.section-desc {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:30px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
+}
+
+.card {
+  padding:25px;
+  background:rgba(17,17,31,.85);
+  border:1px solid var(--border);
+  border-radius:18px;
+  transition:.3s;
+}
+
+.card:hover {
+  transform:translateY(-6px);
+  border-color:var(--accent);
+  box-shadow:0 12px 35px rgba(0,0,0,.25);
+}
+
+.card-icon {
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:rgba(168,85,247,.13);
+  color:var(--accent);
+  font-size:23px;
+  margin-bottom:20px;
+}
+
+.card h3 {
+  font-size:17px;
+  margin-bottom:10px;
+}
+
+.card p {
+  font-size:12px;
+  color:var(--muted);
+  line-height:2;
+}
+
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:25px;
+  margin-top:20px;
+}
+
+.clock {
+  font-size:32px;
+  color:var(--accent);
+  font-weight:800;
+  direction:ltr;
+  text-align:center;
+}
+
+.search-box {
+  display:flex;
+  gap:10px;
+  margin-top:15px;
+}
+
+input {
+  width:100%;
+  background:#090914;
+  border:1px solid var(--border);
+  color:white;
+  padding:14px;
+  border-radius:11px;
+  outline:none;
+}
+
+input:focus {
+  border-color:var(--accent);
+}
+
+.results {
+  margin-top:15px;
+  display:grid;
+  gap:10px;
+}
+
+.result {
+  padding:15px;
+  background:#19192b;
+  border-radius:10px;
+  font-size:13px;
+}
+
+.colors {
+  display:flex;
+  gap:13px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+
+.color {
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:3px solid rgba(255,255,255,.3);
+  cursor:pointer;
+  transition:.2s;
+}
+
+.color:hover {
+  transform:scale(1.15);
+}
+
+footer {
+  padding:35px;
+  text-align:center;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* MODALS */
+
+.modal {
+  position:fixed;
+  inset:0;
+  z-index:30;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:rgba(0,0,0,.8);
+  backdrop-filter:blur(12px);
+}
+
+.modal.show {
+  display:flex;
+}
+
+.modal-box {
+  width:min(430px,100%);
+  padding:30px;
+  border:1px solid var(--accent);
+  background:#11111f;
+  border-radius:20px;
+  box-shadow:0 0 50px rgba(168,85,247,.18);
+}
+
+.modal-box h2 {
+  margin-bottom:15px;
+}
+
+.modal-box input {
+  margin:10px 0;
+}
+
+.close {
+  float:left;
+  cursor:pointer;
+  color:var(--muted);
+  background:none;
+  border:0;
+  font-size:20px;
+}
+
+.hidden {
+  display:none !important;
+}
+
+#notice {
+  position:fixed;
+  bottom:25px;
+  left:25px;
+  background:#202039;
+  border:1px solid var(--accent);
+  border-radius:12px;
+  padding:14px 20px;
+  font-size:12px;
+  display:none;
+  z-index:50;
+}
+
+#notice.show {
+  display:block;
+}
+
+@media(max-width:700px) {
+  nav {
+    display:none;
+    position:absolute;
+    top:65px;
+    right:5%;
+    left:5%;
+    padding:20px;
+    background:#151522;
+    border:1px solid var(--border);
+    border-radius:15px;
+    flex-direction:column;
+  }
+
+  nav.open {
+    display:flex;
+  }
+
+  .menu {
+    display:block;
+  }
+
+  .search-box {
+    flex-direction:column;
+  }
+
+  .hero {
+    min-height:520px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="ring"></div>
+<canvas id="particles"></canvas>
 
-<nav>
- <div class="logo">HERO CRAFT</div>
+<header>
+  <div class="logo">HERO CRAFT</div>
 
- <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو">☰</button>
+  <nav id="nav">
+    <a href="#home">خانه</a>
+    <a href="#features">قابلیت‌ها</a>
+    <a href="#studio">Theme Studio</a>
+    <a href="#search">جست‌وجو</a>
+    <a href="#about">درباره</a>
+  </nav>
 
- <div class="nav-links" id="navLinks">
-  <a href="#home">خانه</a>
-  <a href="#about">درباره من</a>
-  <a href="#skills">مهارت‌ها</a>
-  <a href="#projects">پروژه‌ها</a>
-  <a href="#contact">ارتباط</a>
- </div>
-</nav>
-
-<header class="hero" id="home">
- <div class="hero-content">
-
-  <div class="status">
-   <span class="status-dot"></span>
-   به دنیای من خوش آمدید
-  </div>
-
-  <h1>
-   CREATE YOUR<br>
-   <span class="gradient">OWN WORLD.</span>
-  </h1>
-
-  <p>
-   اینجا دنیای HERO CRAFT است؛
-   جایی برای خلاقیت، برنامه‌نویسی،
-   تکنولوژی و تبدیل ایده‌ها به واقعیت.
-  </p>
-
-  <div class="hero-buttons">
-   <a href="#projects" class="btn btn-primary">مشاهده پروژه‌ها ↗</a>
-   <a href="#about" class="btn btn-outline">درباره من</a>
-  </div>
-
-  <div id="clock"></div>
-
-  <div class="scroll">↓ برای کشف بیشتر اسکرول کنید</div>
-
- </div>
+  <button class="menu" onclick="toggleMenu()">☰</button>
 </header>
 
+<main>
+
+<div class="container">
+
+<section class="hero" id="home">
+  <div class="eyebrow">WELCOME TO THE NEXT LEVEL</div>
+
+  <h1>HERO CRAFT</h1>
+
+  <p>
+    به دنیای خلاقیت، فناوری و امکانات هوشمند خوش آمدی.
+    اینجا همه‌چیز برای ساختن تجربه‌ای متفاوت طراحی شده است.
+  </p>
+
+  <div class="actions">
+    <a href="#features" class="btn primary">شروع ماجراجویی</a>
+    <button class="btn" onclick="openLogin()">ورود مدیر</button>
+  </div>
+</section>
+
+<section id="features">
+  <h2 class="section-title">قابلیت‌های HERO CRAFT</h2>
+  <p class="section-desc">ابزارهای اختصاصی نسخه دوم</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-icon">🔐</div>
+      <h3>Hidden Room</h3>
+      <p>اتاق مدیریتی خصوصی با ورود امن سمت سرور در نسخه بک‌اند.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🎨</div>
+      <h3>Theme Studio</h3>
+      <p>انتخاب رنگ و شخصی‌سازی ظاهر سایت.</p>
+      <button class="btn" onclick="document.querySelector('#studio').scrollIntoView({behavior:'smooth'})">باز کردن</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🔎</div>
+      <h3>Smart Search</h3>
+      <p>جست‌وجو بین قابلیت‌ها و مطالب موجود در سایت.</p>
+      <button class="btn" onclick="document.querySelector('#search').scrollIntoView({behavior:'smooth'})">جست‌وجو</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">💾</div>
+      <h3>Database</h3>
+      <p>اتصال به دیتابیس و ذخیره دائمی اطلاعات در بک‌اند.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📦</div>
+      <h3>Auto Backup</h3>
+      <p>پشتیبان‌گیری خودکار اطلاعات با سرویس سمت سرور.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>HERO SYSTEM</h3>
+      <p>مرکز کنترل و مدیریت امکانات سایت.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="studio">
+  <h2 class="section-title">🎨 Theme Studio</h2>
+  <p class="section-desc">رنگ دلخواه خودت را انتخاب کن.</p>
+
+  <div class="panel">
+    <h3>رنگ اصلی سایت</h3>
+
+    <div class="colors">
+      <button class="color" style="background:#a855f7" onclick="setTheme('#a855f7','#6366f1')"></button>
+      <button class="color" style="background:#38bdf8" onclick="setTheme('#38bdf8','#2563eb')"></button>
+      <button class="color" style="background:#22c55e" onclick="setTheme('#22c55e','#15803d')"></button>
+      <button class="color" style="background:#f43f5e" onclick="setTheme('#f43f5e','#be123c')"></button>
+      <button class="color" style="background:#f59e0b" onclick="setTheme('#f59e0b','#d97706')"></button>
+    </div>
+
+    <p style="color:var(--muted);font-size:12px;margin-top:20px">
+      تنظیمات این نسخه در مرورگر ذخیره می‌شود.
+    </p>
+  </div>
+</section>
+
+<section id="search">
+  <h2 class="section-title">🔎 Smart Search</h2>
+  <p class="section-desc">در قابلیت‌های HERO CRAFT جست‌وجو کن.</p>
+
+  <div class="panel">
+    <div class="search-box">
+      <input id="query" placeholder="چی می‌خوای پیدا کنی؟" oninput="searchSite()">
+      <button class="btn primary" onclick="searchSite()">جست‌وجو</button>
+    </div>
+
+    <div id="results" class="results"></div>
+  </div>
+</section>
+
 <section id="about">
- <h2 class="section-title">درباره من</h2>
- <p class="section-sub">BEHIND THE CRAFT</p>
+  <h2 class="section-title">درباره HERO CRAFT</h2>
 
- <div class="about-card">
-  سلام! من سازنده HERO CRAFT هستم.
-  به دنیای تکنولوژی، برنامه‌نویسی،
-  هوش مصنوعی و خلق پروژه‌های خلاقانه علاقه دارم.
+  <div class="panel">
+    <p style="color:var(--muted);line-height:2.5">
+      HERO CRAFT یک پروژه شخصی با هدف ترکیب طراحی مدرن،
+      فناوری و امکانات هوشمند است.
+      نسخه دوم آن با تمرکز بر امنیت، شخصی‌سازی و مدیریت اطلاعات ساخته می‌شود.
+    </p>
 
-  <br>
-  هدف من یادگیری، تجربه کردن و ساختن چیزهای جدید است.
-  اینجا فضای شخصی من برای نمایش علایق و پروژه‌هایم است.
- </div>
+    <div style="margin-top:20px">
+      <p style="color:var(--muted)">ساعت زنده</p>
+      <div class="clock" id="clock">00:00:00</div>
+      <p id="date" style="text-align:center;color:var(--muted);margin-top:10px"></p>
+    </div>
+  </div>
 </section>
 
-<section id="skills">
- <h2 class="section-title">مهارت‌ها و علاقه‌ها</h2>
- <p class="section-sub">MY DIGITAL WORLD</p>
-
- <div class="grid">
-
-  <div class="card">
-   <div class="card-icon">💻</div>
-   <h3>برنامه‌نویسی</h3>
-   <p>ساخت وب‌سایت و پروژه‌های دیجیتال با HTML و Python.</p>
-  </div>
-
-  <div class="card">
-   <div class="card-icon">🤖</div>
-   <h3>هوش مصنوعی</h3>
-   <p>کشف ابزارهای هوشمند و تجربه دنیای AI.</p>
-  </div>
-
-  <div class="card">
-   <div class="card-icon">🎮</div>
-   <h3>گیمینگ</h3>
-   <p>بازی، سرگرمی و تجربه دنیاهای دیجیتال.</p>
-  </div>
-
-  <div class="card">
-   <div class="card-icon">🚀</div>
-   <h3>خلاقیت</h3>
-   <p>تبدیل ایده‌های جذاب به پروژه‌های واقعی.</p>
-  </div>
-
- </div>
-</section>
-
-<section id="projects">
- <h2 class="section-title">پروژه‌های من</h2>
- <p class="section-sub">SELECTED WORKS</p>
-
- <div class="grid">
-
-  <div class="project">
-   <span class="project-tag">WEB DEVELOPMENT</span>
-   <h3>HERO CRAFT</h3>
-   <p class="card p">وب‌سایت شخصی من با طراحی مدرن و تعاملی.</p>
-  </div>
-
-  <div class="project">
-   <span class="project-tag">PYTHON</span>
-   <h3>Python Projects</h3>
-   <p class="card p">پروژه‌های برنامه‌نویسی و تجربه‌های جدید.</p>
-  </div>
-
-  <div class="project">
-   <span class="project-tag">ARTIFICIAL INTELLIGENCE</span>
-   <h3>AI Experiments</h3>
-   <p class="card p">آزمایش و تجربه ابزارهای هوش مصنوعی.</p>
-  </div>
-
- </div>
-</section>
-
-<section id="contact">
- <div class="contact-box">
-  <h2>LET'S CREATE SOMETHING GREAT.</h2>
-  <p>به دنیای HERO CRAFT خوش آمدید.</p>
-  <a href="#home" class="btn btn-primary">بازگشت به بالا ↑</a>
- </div>
-</section>
+</div>
+</main>
 
 <footer>
- © 2026 HERO CRAFT — ALL RIGHTS RESERVED
+  HERO CRAFT © 2026 | BUILT FOR CREATIVITY
 </footer>
 
+<!-- LOGIN MODAL -->
+
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeLogin()">×</button>
+    <h2>🔐 HERO ADMIN</h2>
+    <p style="color:var(--muted);font-size:12px;margin-bottom:15px">
+      ورود به بخش مدیریت
+    </p>
+
+    <input id="username" placeholder="نام کاربری مدیر">
+    <input id="password" type="password" placeholder="رمز عبور">
+
+    <button class="btn primary" style="width:100%" onclick="login()">ورود</button>
+
+    <p id="loginMessage" style="margin-top:15px;color:var(--muted);font-size:12px"></p>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+
+<div class="modal" id="adminModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeAdmin()">×</button>
+    <h2>⚡ HERO ADMIN</h2>
+    <p style="color:#4ade80;margin:15px 0">وضعیت ورود نمایشی در این نسخه</p>
+    <p style="color:var(--muted);font-size:13px;line-height:2">
+      برای فعال شدن ورود امن واقعی، این صفحه باید به بک‌اند Flask متصل شود.
+    </p>
+    <button class="btn" onclick="logout()">خروج</button>
+  </div>
+</div>
+
+<div id="notice"></div>
+
 <script>
-/* PARTICLE CURSOR */
+/* MENU */
 
-const cursor=document.getElementById("cursor");
-const ring=document.getElementById("ring");
+function toggleMenu() {
+  document.getElementById('nav').classList.toggle('open');
+}
 
-let mouseX=0,mouseY=0;
-let ringX=0,ringY=0;
-let lastParticle=0;
+/* NOTIFICATION */
 
-if(window.matchMedia("(pointer:fine)").matches){
+function notify(message) {
+  const box = document.getElementById('notice');
+  box.textContent = message;
+  box.classList.add('show');
 
- cursor.style.display="block";
- ring.style.display="block";
+  setTimeout(() => box.classList.remove('show'),2500);
+}
 
- document.addEventListener("mousemove",function(e){
+/* THEME STUDIO */
 
-  mouseX=e.clientX;
-  mouseY=e.clientY;
+function setTheme(color,color2) {
+  document.documentElement.style.setProperty('--accent',color);
+  document.documentElement.style.setProperty('--accent2',color2);
 
-  cursor.style.left=mouseX+"px";
-  cursor.style.top=mouseY+"px";
+  localStorage.setItem('heroAccent',color);
+  localStorage.setItem('heroAccent2',color2);
 
-  if(Date.now()-lastParticle>25){
-   createParticle(mouseX,mouseY);
-   lastParticle=Date.now();
+  notify('تم جدید فعال شد!');
+}
+
+const savedAccent = localStorage.getItem('heroAccent');
+const savedAccent2 = localStorage.getItem('heroAccent2');
+
+if(savedAccent) {
+  document.documentElement.style.setProperty('--accent',savedAccent);
+  document.documentElement.style.setProperty('--accent2',savedAccent2 || savedAccent);
+}
+
+/* SEARCH */
+
+const items = [
+  {name:'Hidden Room',desc:'اتاق مخفی مدیریتی و ورود امن'},
+  {name:'Theme Studio',desc:'تغییر رنگ و ظاهر سایت'},
+  {name:'Smart Search',desc:'جست‌وجوی قابلیت‌ها'},
+  {name:'Database',desc:'ذخیره اطلاعات در دیتابیس'},
+  {name:'Auto Backup',desc:'پشتیبان‌گیری خودکار'},
+  {name:'HERO SYSTEM',desc:'مرکز کنترل سایت'}
+];
+
+function searchSite() {
+  const q = document.getElementById('query').value.trim().toLowerCase();
+  const results = document.getElementById('results');
+
+  results.replaceChildren();
+
+  if(!q) return;
+
+  const found = items.filter(item =>
+    (item.name+' '+item.desc).toLowerCase().includes(q)
+  );
+
+  if(found.length === 0) {
+    results.textContent = 'موردی پیدا نشد.';
+    return;
   }
 
- });
+  found.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'result';
 
- function animateRing(){
-  ringX+=(mouseX-ringX)*.17;
-  ringY+=(mouseY-ringY)*.17;
+    const title = document.createElement('strong');
+    const desc = document.createElement('p');
 
-  ring.style.left=ringX+"px";
-  ring.style.top=ringY+"px";
+    title.textContent = item.name;
+    desc.textContent = item.desc;
 
-  requestAnimationFrame(animateRing);
- }
-
- animateRing();
-
+    card.append(title,desc);
+    results.appendChild(card);
+  });
 }
-
-function createParticle(x,y){
-
- const p=document.createElement("span");
- p.className="particle";
-
- p.style.left=x+"px";
- p.style.top=y+"px";
-
- p.style.setProperty("--x",(Math.random()*45-22)+"px");
- p.style.setProperty("--y",(Math.random()*45-22)+"px");
-
- document.body.appendChild(p);
-
- setTimeout(()=>p.remove(),750);
-
-}
-
-/* HOVER EFFECT */
-
-document.querySelectorAll("a,button,.card,.project").forEach(el=>{
-
- el.addEventListener("mouseenter",()=>{
-  cursor.style.transform="translate(-50%,-50%) scale(1.8)";
-  ring.style.width="55px";
-  ring.style.height="55px";
- });
-
- el.addEventListener("mouseleave",()=>{
-  cursor.style.transform="translate(-50%,-50%) scale(1)";
-  ring.style.width="38px";
-  ring.style.height="38px";
- });
-
-});
 
 /* CLOCK */
 
-function updateClock(){
- const now=new Date();
+function updateClock() {
+  const now = new Date();
 
- document.getElementById("clock").textContent=
- "زمان فعلی: "+now.toLocaleTimeString("fa-IR");
+  document.getElementById('clock').textContent =
+    now.toLocaleTimeString('fa-IR');
+
+  document.getElementById('date').textContent =
+    now.toLocaleDateString('fa-IR',{dateStyle:'full'});
 }
 
 updateClock();
 setInterval(updateClock,1000);
 
-/* MOBILE MENU */
+/* DEMO LOGIN */
 
-document.getElementById("menuBtn").addEventListener("click",()=>{
- document.getElementById("navLinks").classList.toggle("show");
+function openLogin() {
+  document.getElementById('loginModal').classList.add('show');
+}
+
+function closeLogin() {
+  document.getElementById('loginModal').classList.remove('show');
+}
+
+function closeAdmin() {
+  document.getElementById('adminModal').classList.remove('show');
+}
+
+async function login() {
+  const username = document.getElementById('username').value;
+  const password = document.getElementById('password').value;
+  const message = document.getElementById('loginMessage');
+
+  // این نسخه فقط نمایشی است.
+  // رمز عبور را در HTML قرار نده.
+  if(username.trim() && password.trim()) {
+    message.textContent =
+      'این نسخه ورود واقعی ندارد. برای ورود امن، بک‌اند لازم است.';
+  } else {
+    message.textContent = 'اطلاعات ورود را وارد کن.';
+  }
+}
+
+function logout() {
+  closeAdmin();
+  notify('از پنل خارج شدی.');
+}
+
+/* PARTICLE CURSOR */
+
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+
+let dots = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth * devicePixelRatio;
+  canvas.height = window.innerHeight * devicePixelRatio;
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+
+resizeCanvas();
+window.addEventListener('resize',resizeCanvas);
+
+window.addEventListener('mousemove',e => {
+  for(let i=0;i<2;i++) {
+    dots.push({
+      x:e.clientX,
+      y:e.clientY,
+      size:Math.random()*3+1,
+      life:1,
+      vx:(Math.random()-.5)*2,
+      vy:(Math.random()-.5)*2
+    });
+  }
 });
 
-document.querySelectorAll(".nav-links a").forEach(link=>{
- link.addEventListener("click",()=>{
-  document.getElementById("navLinks").classList.remove("show");
- });
-});
+function animate() {
+  ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
 
+  dots.forEach(dot => {
+    dot.x += dot.vx;
+    dot.y += dot.vy;
+    dot.life -= .018;
+
+    ctx.beginPath();
+    ctx.arc(dot.x,dot.y,dot.size,0,Math.PI*2);
+    ctx.fillStyle = `rgba(168,85,247,${dot.life})`;
+    ctx.fill();
+  });
+
+  dots = dots.filter(dot => dot.life > 0);
+  requestAnimationFrame(animate);
+}
+
+animate();
 </script>
 
 </body>
